@@ -1,0 +1,20 @@
+# Node
+node_modules/
+dist/
+.env
+
+# Vite
+client/dist/
+client/.env
+
+# Server
+server/.env
+server/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+exclude_list.txt
+.replit-artifact

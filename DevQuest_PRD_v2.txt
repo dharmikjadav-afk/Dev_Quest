@@ -1,0 +1,300 @@
+﻿
+DevQuest
+Gamified Developer Learning Management System
+Product Requirements Document  ·  Version 2.0
+April 2026  ·  CONFIDENTIAL DRAFT
+
+Document OwnerProduct TeamStatusDraft - Pending Stakeholder ReviewVersion2.0Last UpdatedApril 10, 2026Target LaunchQ3 2026
+1. Executive Summary
+DevQuest is a gamified Learning Management System (LMS) purpose-built for software developers. The platform converts structured career roadmaps - Full-Stack Development, Cyber Security, Data Science, Cloud Engineering, and more - into interactive RPG-style "Quests." Instead of passively consuming documentation or sitting through pre-recorded lectures, users actively conquer skill nodes, earn XP, maintain daily learning streaks, and unlock progressively advanced content.
+The core thesis behind DevQuest is that motivation collapse - not access to content - is the primary reason developers fail to upskill. The internet provides near-infinite free learning material; what it lacks is a feedback mechanism that sustains long-term effort. DevQuest solves this by transplanting the reward loops proven in modern video games into a structured developer education context.
+At launch, DevQuest will offer three complete career roadmaps, each broken into a dependency-locked quest graph with integrated verification, curated resources, and XP rewards. A distinctive "Dynamic Roadmap Generation" feature powered by the existing quest database allows users to define custom learning goals and receive a personalized learning path - a capability no major LMS competitor currently offers.
+
+1.1 Vision Statement
+To become the most engaging and completion-effective developer learning platform in the world by treating education as a game worth finishing.
+
+1.2 Mission Statement
+To eliminate motivation decay in developer self-education by combining the structural rigor of curated roadmaps with the psychological reward mechanics of RPG game progression.
+
+1.3 Strategic Context
+The global e-learning market is projected to exceed $325 billion by 2025. Developer upskilling is among the fastest-growing sub-segments, driven by a global shortage of over 85 million skilled tech workers projected by 2030. Despite explosive growth in content supply (YouTube tutorials, freeCodeCamp, Udemy), course completion rates on self-directed platforms average just 13%. DevQuest directly targets this completion gap as its core differentiator.
+
+2. Problem Statement
+2.1 The Motivation Problem
+Developer learners abandon courses and roadmaps at alarmingly high rates. Research and industry data consistently point to several root causes:
+• No measurable progress feedback beyond a passive percentage bar or video timestamp
+• Content is not prerequisite-locked, so learners skip foundational topics and hit walls later
+• Roadmaps are static documents - they do not adapt, respond, or reward the learner
+• No social accountability layer; learning is a solitary and often discouraging experience
+• No verified, shareable proof of competency for completed topics
+• Context switching between YouTube, docs, GitHub, and forums creates friction and dropout
+
+2.2 The Content Discovery Problem
+The internet contains the best programming content ever produced - but it is unstructured. A beginner searching for "how to learn backend development" encounters thousands of conflicting opinions, outdated tutorials, and no authoritative learning sequence. The cost of choosing wrong is weeks of lost time. DevQuest solves this by encoding expert-curated learning sequences into the quest dependency graph itself.
+
+2.3 The Verification Problem
+Existing platforms rely on self-reporting for completion tracking. A user can mark a topic "done" without demonstrating any competency. This creates false confidence, shallow learning, and credentials that cannot be trusted by employers. DevQuest replaces self-report with verified completion: users must either submit a working GitHub project or pass a Boss Quiz to unlock the next quest.
+
+2.4 Market Opportunity
+The intersection of gamification and developer education is underserved. Existing products occupy adjacent spaces:
+
+PlatformWhat They Do WellWhat They Missroadmap.shCurated roadmaps, community maintainedNo interactivity, no progress tracking, no verificationfreeCodeCampFree structured curriculum, certificationsNo gamification, linear only, low engagement retentionDuolingo (language)Gamification done right, high DAUNot developer-focused, no project-based verificationUdemy / CourseraBreadth of content, strong SEOPassive video consumption, ~13% completion rateDevQuest (us)Gamified quests + verified completion + custom pathsOur gap: newer entrant, content depth takes time to build
+3. Goals & Success Metrics
+3.1 Product Goals
+• Primary: Achieve quest completion rates above 45% (vs. ~13% industry average)
+• Content: Launch with 3 fully seeded career roadmaps (Full-Stack, DevOps, Data Science)
+• Growth: Reach 1,000 registered users within 60 days of public launch
+• Engagement: Maintain a 7-day streak retention rate above 40%
+• Satisfaction: Achieve an NPS score above 50 within 90 days of launch
+• Depth: Keep average session duration above 20 minutes
+
+3.2 Business Goals
+• Establish DevQuest as a recognized brand in the developer education space within 6 months
+• Build a content contribution pipeline to add 2 new roadmaps per quarter post-launch
+• Lay the technical groundwork for a future freemium monetization model (premium roadmaps, certificates)
+
+3.3 Key Performance Indicators
+
+KPIDefinitionTargetReview CadenceQuest Completion RateCompleted quests ÷ started quests> 45%WeeklyDAU / MAU RatioDaily actives ÷ monthly actives> 25%Weekly7-Day Streak Retention% of users with active streak at day 7> 40%WeeklyAverage Session DurationMean time per active session> 20 minWeeklyBoss Quiz Pass RatePassed quizzes ÷ quiz attempts> 65%Bi-weeklyGitHub Submission RateRepo submissions ÷ quest completions> 30%Bi-weeklyNet Promoter Score (NPS)In-app survey at 30-day mark> 50MonthlyChurn Rate (30-day)Users not returning after 30 days< 35%MonthlyRegistered Users (60d)Cumulative signups in first 60 days> 1,000One-time
+4. Target Users & Personas
+4.1 Persona Overview
+DevQuest targets three primary user personas, each sharing a motivation to learn programming but differing in context, experience level, and motivational triggers.
+
+4.2 Persona 1 - The Career Switcher
+AttributeDetailAge Range22-34BackgroundNon-tech field (marketing, finance, teaching, retail)GoalLand a junior developer or QA role within 12 monthsPain PointsOverwhelmed by breadth of content; unsure where to start; imposter syndromeMotivatorsVisible progress milestones; structured path; proof of completion for resumeUsage Pattern1-2 hours per day, evenings; needs mobile-friendly accessQuote"I've started three courses and never finished any. I need something that tells me exactly what to do next."
+4.3 Persona 2 - The Self-Taught Developer
+AttributeDetailAge Range20-30BackgroundKnows HTML/CSS/JS basics; built a few small projects; no formal CS educationGoalFill foundational knowledge gaps; level up to mid-level developerPain PointsKnowledge is "patchy"; wants to know what they don't know; lacks credential proofMotivatorsBadges and XP as proof of knowledge; prerequisite-locking surfaces gapsUsage Pattern30-60 min sessions, irregular schedule; heavy desktop useQuote"I can build stuff, but I don't know if I'm doing it right or skipping important foundations."
+4.4 Persona 3 - The CS Student
+AttributeDetailAge Range18-24BackgroundEnrolled in CS degree or coding bootcampGoalSupplement formal education with practical, job-relevant skillsPain PointsCurriculum is theory-heavy; wants hands-on, portfolio-building tasksMotivatorsStreaks, XP, leaderboards; competitive; shares achievements on LinkedInUsage PatternHigh frequency (daily), shorter bursts; power user of gamification featuresQuote"My university teaches algorithms but not how to actually ship software."
+4.5 Secondary Audience
+• Tech Team Leads who want to assign structured upskilling tracks to junior developers on their team
+• Bootcamp Instructors looking for a supplemental platform to reinforce curriculum with gamified homework
+• Developer advocates and content creators who want to contribute and curate quest content for the community
+
+5. Feature Requirements
+5.1 Quest Tree System
+5.1.1 Overview
+The Quest Tree is the structural and navigational core of DevQuest. It represents an entire career roadmap as a directed acyclic graph (DAG) of learning nodes, where each node ("Quest") is a discrete learning unit covering a specific technology, concept, or skill.
+
+5.1.2 Prerequisite Locking
+Quests are locked by default. A quest unlocks only when all prerequisite quests in its dependency chain are marked as verified-complete. This is enforced server-side, not just client-side.
+• Visual indicator: locked quests display a padlock icon with a tooltip listing the blocking prerequisites
+• Partial unlock: quests with multiple prerequisites show progress (e.g., "2 of 3 prerequisites complete")
+• Admin override: platform admins can manually unlock quests for specific users (e.g., for users with prior experience)
+ExampleThe "Express.js Routing" quest requires both "Node.js Basics" and "HTTP Protocol Fundamentals" to be verified-complete before it becomes accessible.
+5.1.3 Verification System
+Quest completion is not self-reported. Every quest requires one of two verification methods:
+• GitHub Repository Submission: User submits a link to a public GitHub repo. The system validates the URL format and that the repo is publicly accessible. A future v2 feature will add automated code analysis.
+• Boss Quiz: A 3-question quiz generated for the quest topic. Users must score 70% or above to pass. Wrong answers display explanatory feedback. Users may retry after a 30-minute cooldown.
+Both verification paths award the same XP reward. Platform admins can configure which verification methods are available per quest.
+
+5.1.4 Quest Resources ("Loot")
+Each quest contains a curated "Loot" section - a structured set of learning resources selected by the DevQuest content team:
+• Official Documentation links (e.g., MDN, Node.js docs)
+• YouTube video timestamps (linking directly to the relevant portion of a tutorial)
+• GitHub project references (repositories that exemplify best practices for the topic)
+• Practice exercises (external links to Exercism, LeetCode, or HackerRank challenges)
+
+5.1.5 Visual Roadmap
+The roadmap is rendered as an interactive, animated tree/graph UI. Key behaviors:
+• Connection lines between nodes animate with a glowing cyan trail as quests are completed
+• Completed nodes display a pulsing green checkmark; locked nodes display a padlock; active nodes pulse in cyan
+• Users can zoom and pan the map on both desktop and mobile
+• A mini-map overlay provides orientation context on large roadmaps
+
+5.2 Gamification Engine
+5.2.1 XP & Leveling System
+Every completed and verified quest awards a defined XP value. XP accumulates globally on the user's account and drives level progression.
+
+LevelXP ThresholdTitle Unlocked10 XPApprentice Coder51,500 XPJunior Developer105,000 XPSenior Apprentice2015,000 XPTech Specialist3540,000 XPArchitect50100,000 XPLegendary Dev
+Level-ups trigger a full-screen cinematic animation with particle effects and an audio cue (dismissible). The new level and title are immediately reflected on the user's public profile.
+
+5.2.2 Streak System
+A streak represents the number of consecutive days a user has completed at least one task on the platform.
+• Streaks are tracked per-user in UTC-normalized time, with user timezone offset stored at registration
+• A fire icon with the streak count is permanently visible in the nav bar
+• Streaks reset at 23:59 local time if no activity is logged for the day
+• Streak Freeze: users earn one "Streak Freeze" token per 7-day streak maintained. A freeze auto-activates on the next missed day, preserving the streak once
+• Streak milestones (7, 30, 100 days) trigger bonus XP rewards and a special achievement notification
+
+5.2.3 Skill Badges
+Badges are permanent, verifiable achievements displayed on the user's public profile. They are earned by completing defined conditions:
+• Category Completion Badges: Finishing all quests in a category (e.g., all Docker quests → "Container Captain" badge)
+• Streak Badges: Maintaining a streak of 7, 30, or 100 days
+• Speed Badges: Completing a quest within 24 hours of unlocking it
+• First-Try Badges: Passing a Boss Quiz on the first attempt
+• Mentor Badges: Reserved for future community contribution features
+
+5.2.4 Dynamic Roadmap Generation ("The X-Factor")
+This is DevQuest's primary differentiator. Users can describe a learning goal in natural language and receive a custom learning path assembled from the existing quest library.
+• Input: A text prompt (e.g., "I want to learn AI engineering for web applications")
+• Processing: The system matches keywords to quest tags and categories, resolves prerequisites, and generates an ordered learning path
+• Output: A personalized roadmap rendered in the same Quest Tree UI, saved to the user's dashboard
+• V1 implementation uses a keyword-matching and tag-based algorithm; V2 will integrate an LLM for semantic understanding of user intent
+
+5.3 Dashboard & User Interface
+5.3.1 Design Language
+DevQuest uses a "Cyberpunk" dark aesthetic as its default and only theme at launch. The design principles are:
+
+ElementSpecificationBackground (Primary)#0F172A - Deep SlateBackground (Surface)#1E293B - Card/Panel backgroundAccent (Primary)#06B6D4 - Neon Cyan (interactive elements, highlights)Accent (Secondary)#F59E0B - Amber (warnings, streak fire)Success#10B981 - Emerald Green (completions, verified)Danger#EF4444 - Red (locked, errors, failed quizzes)TypographyInter (UI) + JetBrains Mono (code blocks)Motion LibraryFramer Motion - all animations respect prefers-reduced-motionAccessibilityWCAG 2.1 AA compliance minimum for all UI elements
+5.3.2 Main Dashboard
+The primary view after login. Contains:
+• Active Roadmap progress widget with next recommended quest
+• Streak display (days count, fire icon, freeze token count)
+• XP progress bar to next level with current level badge
+• Recent activity feed (quests completed, badges earned)
+• Activity Heatmap - GitHub-style contribution graph showing learning activity over the past 52 weeks
+• "Continue Quest" CTA button that immediately routes to the user's active quest
+
+5.3.3 Profile Page
+Public-facing profile page accessible via shareable URL (devquest.io/u/username). Displays:
+• Username, avatar, join date, and current level title
+• XP total and level progress ring
+• Active streak count and longest streak record
+• Earned badge showcase (pinnable, up to 6 featured)
+• Completed quests list with timestamps
+• Roadmap completion percentages per category
+
+5.3.4 Responsive Design Requirements
+• Desktop (1280px+): Full quest tree canvas, side-by-side layout, hover states
+• Tablet (768px-1279px): Scrollable quest tree, collapsible sidebar
+• Mobile (< 768px): Simplified list view for roadmap, full gamification features preserved
+
+6. Technical Architecture
+6.1 System Architecture Overview
+DevQuest follows a decoupled, service-oriented architecture. The frontend is a fully client-side React SPA that communicates with a stateless RESTful API backend. All persistent data lives in PostgreSQL. Redis handles session tokens, streak state, and caching of hot roadmap data.
+
+6.2 Technology Stack
+
+LayerTechnologyVersion / NotesRationaleFrontendReact + ViteReact 18, Vite 5Fast HMR, ES module-native buildTypeScriptv5.xType safety across the entire frontend codebaseTailwind CSSv3.xUtility-first CSS, JIT compiler, consistent design tokensFramer Motionv11.xDeclarative animation API for quest tree and level-up effectsReact Queryv5.xServer state management, caching, background re-fetchesBackendNode.jsv20 LTSJavaScript runtime, aligns with frontend languageExpress.jsv4.xMinimal, well-understood HTTP framework for REST APIsZodv3.xRuntime schema validation on all API inputsDatabasePostgreSQLv16Relational integrity for prerequisite DAG, JSONB for tasksRedisv7.xStreak state, session caching, roadmap data cachingPrisma ORMv5.xType-safe DB client, migration managementAuthJWT + HttpOnly Cookies-Stateless auth; HttpOnly prevents XSS token theftDevOpsDocker + ComposeDocker 26Reproducible dev/prod environments, one-command setupGitHub Actions-CI: lint + test on PR; CD: auto-deploy on main mergeHostingVercel-Frontend: edge network, zero-config React deploymentRender / Railway-Backend + DB: managed PostgreSQL + Redis on free tier MVP
+6.3 API Design
+6.3.1 API Conventions
+• Base URL: /api/v1/
+• All responses return JSON with a consistent envelope: { success, data, error, meta }
+• Authentication: Bearer token via Authorization header OR HttpOnly cookie
+• Rate limiting: 100 req/min per IP for public routes; 300 req/min per authenticated user
+• Error codes follow RFC 7807 Problem Details standard
+
+6.3.2 Core API Endpoints
+
+MethodEndpointDescriptionAuth RequiredPOST/auth/registerCreate a new user accountNoPOST/auth/loginAuthenticate, returns JWT in HttpOnly cookieNoPOST/auth/logoutInvalidate sessionYesGET/users/:usernameGet public profile dataNoPATCH/users/meUpdate profile (avatar, preferences)YesGET/roadmapsList all available roadmapsNoGET/roadmaps/:idGet full quest tree for a roadmapYesGET/quests/:idGet quest detail (tasks, loot, quiz)YesPOST/quests/:id/submit-repoSubmit GitHub URL for verificationYesPOST/quests/:id/quiz/attemptSubmit Boss Quiz answersYesGET/users/me/streakGet current streak and freeze tokensYesGET/users/me/dashboardAggregated dashboard dataYesPOST/roadmaps/generateDynamic roadmap generation from promptYes
+6.4 Database Schema
+6.4.1 Users Table
+ColumnTypeConstraintsDescriptionidUUIDPRIMARY KEYAuto-generated unique identifierusernameVARCHAR(30)UNIQUE, NOT NULLAlphanumeric display name, 3-30 charsemailVARCHAR(255)UNIQUE, NOT NULLUser email, validated formatpassword_hashVARCHAR(255)NOT NULLbcrypt hash, cost factor 12avatar_urlTEXTNULLABLECDN URL for profile avatar imagexpINTEGERDEFAULT 0Cumulative XP across all questslevelINTEGERDEFAULT 1Computed from XP thresholds, updated on XP changestreak_currentINTEGERDEFAULT 0Consecutive days with verified activitystreak_longestINTEGERDEFAULT 0All-time longest streak (never decremented)streak_freeze_tokensINTEGERDEFAULT 0Freeze tokens earned through 7-day streakslast_active_dateDATENULLABLEDate of most recent activity (for streak logic)timezoneVARCHAR(50)NOT NULLIANA timezone string, set at registrationcreated_atTIMESTAMPTZDEFAULT NOW()Account creation timestamp
+6.4.2 Quests Table
+ColumnTypeConstraintsDescriptionidUUIDPRIMARY KEYAuto-generated quest identifiertitleVARCHAR(120)NOT NULLDisplay title (e.g., "Docker Volumes Deep Dive")slugVARCHAR(120)UNIQUE, NOT NULLURL-safe identifier (e.g., docker-volumes)descriptionTEXTNOT NULLFull quest overview and learning objectivescategory_idUUIDFK → categories.idParent category/roadmap associationprerequisitesUUID[]ARRAYArray of Quest IDs that must be complete firsttasksJSONBNOT NULLOrdered array of sub-task objects with descriptionslootJSONBNOT NULLCurated resources: docs, videos, GitHub reposquiz_questionsJSONBNULLABLE3-question Boss Quiz with answer options + explanationsxp_rewardINTEGERNOT NULL, DEFAULT 100XP awarded on verified completiondifficultyENUM('beginner','intermediate','advanced')Displayed as colored tag on quest cardtagsVARCHAR[]ARRAYKeyword tags for dynamic roadmap matchingestimated_hoursSMALLINTNULLABLECommunity-estimated completion time in hourscreated_atTIMESTAMPTZDEFAULT NOW()Quest publication timestamp
+6.4.3 User_Quest_Progress Table
+ColumnTypeConstraintsDescriptionidUUIDPRIMARY KEYuser_idUUIDFK → users.idOwner of this progress recordquest_idUUIDFK → quests.idThe quest being trackedstatusENUM('locked','unlocked','in_progress','verified')Current state machine statusverification_methodENUM('quiz','github', NULL)How the quest was verifiedgithub_urlTEXTNULLABLESubmitted GitHub repo URLquiz_scoreSMALLINTNULLABLEScore from Boss Quiz (0-100)quiz_attemptsSMALLINTDEFAULT 0Number of quiz attempts madecompleted_atTIMESTAMPTZNULLABLETimestamp of verified completion
+6.5 Security Requirements
+• All API endpoints served over HTTPS/TLS 1.3 only
+• JWT tokens expire after 15 minutes; refresh tokens (30-day TTL) stored in HttpOnly, Secure, SameSite=Strict cookies
+• Passwords hashed with bcrypt at cost factor 12 minimum
+• All user input sanitized and validated via Zod schemas before any database operation
+• SQL injection prevented by exclusive use of parameterized queries via Prisma ORM
+• Rate limiting on all auth endpoints: max 10 login attempts per IP per 15 minutes before 30-minute lockout
+• Content Security Policy (CSP) headers set to block inline script injection
+• Dependency audit run on every CI pipeline execution (npm audit --audit-level=high)
+
+7. Delivery Roadmap
+7.1 Development Phases
+
+PhaseTimelineKey DeliverablesExit CriteriaPhase 1 FoundationWeeks 1-4PostgreSQL schema finalized & migrated
+JWT auth endpoints (register, login, logout)
+Core Quest, Roadmap, and User API endpoints
+Basic React shell with routing (React Router v6)
+Static Quest Tree UI (non-animated)All auth tests pass in Postman
+Quest CRUD endpoints return correct data
+User can register, login, and view a roadmapPhase 2 Gameplay LoopWeeks 5-7XP award and level-up logic (backend + frontend)
+Streak tracking service with timezone support
+Boss Quiz engine (question serving + scoring)
+GitHub URL submission + basic validation
+Badge award logic and profile badge display
+Framer Motion animations (level-up, quest complete)User can complete a full quest start-to-finish
+XP updates and level-up animation triggers
+Streak increments correctly across timezonePhase 3 DockerizationWeeks 8-9Dockerfile for backend service
+docker-compose.yml for full local stack
+Nginx reverse proxy config
+Environment variable management (.env.example)
+One-command dev environment: docker compose upAny developer can run full stack locally
+All services start and pass health checks
+docker compose up --build completes successfullyPhase 4 TestingWeeks 10-11Postman collection: all API routes with assertions
+Jest unit tests: XP logic, streak logic, quiz scoring
+Supertest integration tests: auth flows, quest flow
+GitHub Actions CI: test suite runs on every PR
+Lighthouse audit: performance + accessibility scoresTest coverage ≥ 70% on backend service
+All Postman tests pass in CI environment
+Lighthouse scores: Performance ≥ 85, A11y ≥ 90Phase 5 DeploymentWeeks 12-13Vercel project setup + environment variables
+Render PostgreSQL + Redis provisioning
+GitHub Actions CD: auto-deploy on main branch
+Domain setup + HTTPS/TLS certificate
+Basic monitoring: uptime checks + error alertsProduction URL is publicly accessible
+Full user registration-to-quest flow works in prod
+CI/CD pipeline deploys on successful main merge
+7.2 Post-Launch Roadmap (v1.1 and Beyond)
+• Dynamic Roadmap Generation: LLM-powered semantic intent matching for custom learning paths
+• Leaderboards: Weekly XP leaderboards with opt-in visibility controls
+• Community Quest Reviews: Users can rate and comment on individual quests
+• Team Mode: Org accounts for managers to assign roadmaps to team members and track progress
+• Content Contribution Pipeline: Vetted community members can submit new quests for review
+• Mobile PWA: Offline quest browsing, push notifications for streak reminders
+• AI Code Review (v2): Automated analysis of GitHub submissions using static analysis + LLM feedback
+• Certificate of Completion: Shareable, verifiable PDF certificate on roadmap completion
+
+8. Risks & Mitigations
+
+RiskCategoryLikelihoodSeverityMitigation StrategyGamification novelty wears off after 2-4 weeks, leading to drop-offProductHighHighIntroduce social features and community mechanics in v1.1 to build intrinsic, not just extrinsic, motivationInitial quest content volume is insufficient to justify repeated visitsContentHighHighPre-seed 3 complete roadmaps (150+ quests) before public launch; establish content calendarQuest content becomes outdated as technology evolvesContentMediumMediumBuild admin CMS for non-technical content editors; add community flagging for stale contentGitHub URL verification is trivially gameable (empty repos)ProductMediumMediumAdd automated repo analysis in v1.1: check for commits, file count, README existencePostgreSQL DAG queries for prerequisite checking slow under high loadTechnicalLowMediumCache full roadmap graphs in Redis; evaluate materialized views; benchmark at 10K usersStreak timezone bugs cause user frustration and support loadTechnicalMediumHighStore user timezone at registration; normalize all streak logic to user local midnight; add unit testsLow initial user acquisition without marketing budgetBusinessMediumHighLaunch on Product Hunt, post to Hacker News, r/webdev, r/learnprogramming; leverage creator communityThird-party hosting downtime (Render/Railway) impacts availabilityTechnicalLowHighAdd uptime monitoring (BetterUptime); document rollback procedures; evaluate multi-region in v2
+9. Non-Functional Requirements
+9.1 Performance
+• API response time: p95 < 300ms under normal load (measured via Render metrics)
+• Frontend initial page load: < 2.5 seconds on a 4G connection (Lighthouse LCP target)
+• Quest Tree rendering: < 500ms for roadmaps with up to 100 nodes
+• Database queries: no single query to exceed 100ms at 1,000 concurrent users
+
+9.2 Availability & Reliability
+• Target uptime: 99.5% monthly (allows ~3.6 hours downtime/month)
+• Planned maintenance communicated 24 hours in advance via status page
+• Automated health checks every 60 seconds with alerting to on-call developer
+• Database backups: automated daily snapshots with 7-day retention on Render
+
+9.3 Scalability
+• Architecture must support horizontal scaling of the Node.js API layer without code changes
+• Redis must be the single source of truth for streak state (not in-memory) to support multi-instance API
+• All static assets served via Vercel's edge CDN (no static file serving from the API)
+
+9.4 Accessibility
+• Minimum WCAG 2.1 Level AA compliance across all UI components
+• All interactive elements reachable and operable via keyboard navigation
+• Screen reader compatibility tested with NVDA (Windows) and VoiceOver (macOS)
+• Animations respect prefers-reduced-motion media query - all Framer Motion animations disable at user OS preference
+
+9.5 Browser & Device Support
+Browser / PlatformSupport LevelChrome 110+ (Desktop)Full support - primary targetFirefox 110+ (Desktop)Full supportSafari 16+ (Desktop + iOS)Full supportEdge 110+ (Desktop)Full supportChrome (Android)Full support - responsive layoutIE11 and belowNot supported
+10. Out of Scope (v1.0)
+The following features have been explicitly deferred from the v1.0 release to maintain focus and meet the target launch timeline. Each is a candidate for a future release.
+
+FeatureReason DeferredPlanned VersionNative iOS / Android appsPWA covers mobile adequately for MVP; native adds significant dev costv2.0Payment / Subscription tiersMonetization strategy requires user data to validate willingness to payv1.5Live mentorship / video callsRequires trust & safety infra; high ops overhead; out of core competencyv3.0Employer hiring features / job boardSeparate product surface; requires B2B sales motionv3.0Multi-language (i18n) supportSmall addressable market gain vs. localization effort at MVP stagev2.0AI-powered code reviewRequires LLM integration, cost management strategy, safety reviewv1.1Team / Org accountsRequires separate auth model, billing, and admin UI surfacev1.5Public leaderboardsNeed critical mass of users to be meaningful; risk of discouraging beginnersv1.1
+11. Dependencies & Assumptions
+11.1 External Dependencies
+• GitHub API: Used to validate submitted repository URLs; requires a GitHub App token. If GitHub API rate limits are hit, submissions queue for async processing.
+• Render / Railway: Managed PostgreSQL and Redis hosting. Free tier limits (512MB RAM, shared CPU) are acceptable for MVP scale up to ~5,000 users.
+• Vercel: Frontend hosting. Free tier supports unlimited static deploys; serverless function limits not applicable (API is on Render).
+• Framer Motion: MIT licensed; no commercial restriction. CDN delivery not used - bundled via Vite.
+
+11.2 Key Assumptions
+• The product team will pre-seed at least 3 complete roadmaps (minimum 50 quests each) before the public launch date.
+• Boss Quiz questions will be authored manually by the content team for v1.0; automated generation deferred to v1.1.
+• All infrastructure costs for MVP are acceptable at the free tier of Render and Vercel (< $0/month).
+• Users have access to a GitHub account for repo submission; this is a fair assumption for the developer audience.
+• No real-time features (WebSocket, live notifications) are required for v1.0; polling is acceptable.
+
+12. Approvals & Sign-Off
+The following stakeholders must review and sign off on this PRD before development begins. Sign-off constitutes agreement with the scope, requirements, and delivery roadmap defined in this document.
+
+RoleNameSignatureDateProduct Owner / PMLead Frontend EngineerLead Backend EngineerUX / Design LeadQA LeadBusiness Stakeholder
+NOTEAny changes to requirements after sign-off must go through a formal change request process. Changes that affect timeline, scope, or budget require re-sign-off from all listed stakeholders.
+- End of Document -
+DevQuest PRD v2.0  ·  April 2026  ·  Confidential
+DevQuest  |  Product Requirements Document  |  v2.0
+
+Confidential  ·  April 2026	Page 1 of 2
+

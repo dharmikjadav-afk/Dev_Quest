@@ -1,0 +1,2046 @@
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+(A typical Specimen of Cover Page & Title Page)
+
+TITLE OF PROJECT
+
+A Project Report Submitted
+by:
+JADHAV DHARMIK JAGDISHBHAI(IU2380820266)
+PRAJAPATI NEEL SURESHBHAI (IU2380820295)
+VEKARIYA SUJAL SANJAYBHAI (IU2380820303)
+in partial fulfillment for the award of the degree
+of
+
+BACHELOR OF COMPUTER APPLICATIONS
+At
+
+Department of Computer Science
+INDUS UNIVERSITY
+May-June 2026
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+CERTIFICATE
+This
+
+is
+
+to
+
+certify
+
+that
+
+the
+
+project
+
+titled
+
+“__________________________________________________________” is the
+bonafide work carried out by __________________________________________,
+a student of BCA SEM - VI during the academic year 2025 - 26, in partial fulfillment
+of the requirements for the award of the degree of Bachelor of Computer Application.
+
+Internal Guide Signature :
+
+Head of Dept. Signature :
+
+Date :
+
+Date :
+
+SOFTWARE DEVELOPMENT PROJECT
+SDP - II Documentation
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+DevQuest
+Gamified Developer Learning Management System
+SDP-II Project Report
+
+Document Type
+Version
+
+2.0
+
+Date
+
+April 2026
+
+Status
+
+Draft — Pending Review
+
+CONFIDENTIAL DRAFT
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+Acknowledgements
+We would like to express our heartfelt gratitude to everyone who supported and guided
+us throughout the development of DevQuest — Gamified Developer Learning
+Management System.
+We are deeply thankful to our project guide for their invaluable mentorship, consistent
+support, and expert guidance at every stage of this project. Their insights helped us
+refine our approach and deliver a well-structured solution.
+We extend our sincere thanks to our institution for providing us with the resources,
+infrastructure, and academic environment necessary to undertake this project.
+We also acknowledge the open-source community whose tools and frameworks —
+including React, Node.js, PostgreSQL, Redis, and Framer Motion — formed the
+backbone of our technical implementation. Their contributions to the developer
+ecosystem made this project possible.
+Finally, we are grateful to our peers and family members for their unwavering
+encouragement and moral support throughout the course of this project.
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+Table of Contents
+1.
+
+Introduction..................
+
+2.
+
+Organization Profile..................
+
+3.
+
+Existing System..................
+
+4.
+
+Problem Areas of Existing System..................
+
+5.
+
+Need for the New System..................
+
+6.
+
+Proposed System..................
+
+7.
+
+System Flow Diagram..................
+
+8.
+
+UML Diagrams..................
+
+9.
+
+Data Dictionary..................
+
+10. User Interface Screens..................
+11. Reports..................
+12. Test Plan and Test Cases..................
+13. Future Enhancement..................
+14. References / Bibliography..................
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+1.
+Introduction
+DevQuest is a gamified Learning Management System (LMS) purpose-built for software
+developers. In an era where learning content is freely available yet completion rates
+average a mere 13%, DevQuest addresses the core challenge of motivation decay by
+transforming structured learning roadmaps into interactive, RPG-style quests.
+The platform targets developers across experience levels — from absolute beginners
+switching careers to self-taught coders filling knowledge gaps and CS students seeking
+practical, job-ready skills. Users progress through dependency-locked quest graphs,
+earn XP, maintain daily streaks, unlock badges, and verify their competencies through
+Boss Quizzes or GitHub project submissions.
+
+1.1 Vision Statement
+To become the most engaging and completion-effective developer learning platform in
+the world by treating education as a game worth finishing.
+
+1.2 Mission Statement
+To eliminate motivation decay in developer self-education by combining the structural
+rigor of curated roadmaps with the psychological reward mechanics of RPG game
+progression.
+
+1.3 Strategic Context
+The global e-learning market is projected to exceed $325 billion by 2025, with developer
+upskilling among the fastest-growing sub-segments. Despite a global shortage of over
+85 million skilled tech workers projected by 2030, course completion rates on selfdirected platforms average just 13%. DevQuest directly targets this completion gap as
+its primary differentiator.
+
+1.4 Scope
+DevQuest v1.0 delivers three complete career roadmaps — Full-Stack Development,
+DevOps, and Data Science — each broken into prerequisite-locked quest graphs with
+integrated resources, quizzes, and XP rewards. A distinctive Dynamic Roadmap
+Generation feature allows users to define custom goals and receive personalized
+learning paths.
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+2.
+Organization Profile
+DevQuest is developed as an academic Software Development Project under the SDPII curriculum. The development team functions as a product-focused unit adopting
+industry-standard practices including agile sprints, version control via GitHub, CI/CD
+pipelines, and automated testing.
+
+2.1 Project Identity
+
+Attribute
+
+Detail
+
+Project Name
+
+DevQuest — Gamified Developer LMS
+
+Project Type
+
+Academic SDP-II Web Application
+
+Target Launch
+
+Q3 2026
+
+Development Methodology
+
+Agile (Iterative Sprints)
+
+Version Control
+
+GitHub (Main branch → CI/CD)
+
+Hosting Platform
+
+Vercel (Frontend) + Render (Backend + DB)
+
+Primary Technology
+
+React, Node.js, PostgreSQL, Redis
+
+Document Owner
+
+Product Team
+
+2.2 Target Audience
+The platform is designed for three primary user personas:
+•
+
+The Career Switcher (Age 22–34): Non-tech professionals transitioning to development,
+requiring structured guidance and visible progress milestones.
+
+•
+
+The Self-Taught Developer (Age 20–30): Individuals with foundational skills seeking to fill
+knowledge gaps with verifiable proof of competency.
+
+•
+
+The CS Student (Age 18–24): Enrolled students looking to supplement theory-heavy
+curricula with practical, portfolio-building tasks.
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+3.
+Existing System
+The current landscape of developer education comprises several established platforms,
+each excelling in specific areas but collectively failing to address the motivationcompletion gap that DevQuest targets.
+
+3.1 Competitive Landscape
+
+Platform
+
+What They Do Well
+
+What They Miss
+
+roadmap.sh
+
+Curated developer roadmaps,
+community maintained
+
+No interactivity, no progress
+tracking, no verification
+
+freeCodeCamp
+
+Free structured curriculum,
+certifications
+
+No gamification, linear only, low
+engagement retention
+
+Duolingo (language)
+
+Gamification done right, high daily
+active users
+
+Not developer-focused, no
+project-based verification
+
+Udemy / Coursera
+
+Breadth of content, strong
+discoverability
+
+Passive video consumption,
+~13% completion rate
+
+LeetCode
+
+Strong coding challenges, technical
+interview prep
+
+No structured career roadmap,
+no beginner guidance
+
+3.2 Common Workflow in Existing Systems
+A typical developer learner in the existing ecosystem follows this fragmented workflow:
+•
+
+Searches online for a learning roadmap (e.g., 'how to learn backend development')
+
+•
+
+Encounters conflicting opinions, outdated tutorials, and no authoritative sequence
+
+•
+
+Enrolls in a video course on Udemy or Coursera
+
+•
+
+Watches a few modules passively without hands-on application
+
+•
+
+Loses motivation within 2–4 weeks due to lack of feedback and progress clarity
+
+•
+
+Abandons the course — contributing to the 87% non-completion statistic
+
+•
+
+Context-switches between YouTube, documentation, GitHub, and forums
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+4.
+Problem Areas of Existing System
+
+4.1 The Motivation Problem
+Developer learners abandon courses and roadmaps at alarmingly high rates. Research
+and industry data consistently point to several root causes:
+•
+
+No measurable progress feedback beyond a passive percentage bar or video timestamp
+
+•
+
+Content is not prerequisite-locked, so learners skip foundational topics and hit walls later
+
+•
+
+Roadmaps are static documents — they do not adapt, respond, or reward the learner
+
+•
+
+No social accountability layer; learning is a solitary and often discouraging experience
+
+•
+
+No verified, shareable proof of competency for completed topics
+
+•
+
+Context switching between YouTube, docs, GitHub, and forums creates friction and
+dropout
+
+4.2 The Content Discovery Problem
+The internet contains the best programming content ever produced — but it is entirely
+unstructured. A beginner searching for a learning path encounters thousands of
+conflicting opinions, outdated tutorials, and no authoritative sequence. The cost of
+choosing wrong is weeks of lost time. There is no intelligent, expert-curated learning
+sequence guiding the user step-by-step.
+
+4.3 The Verification Problem
+Existing platforms rely on self-reporting for completion tracking. A user can mark a topic
+'done' without demonstrating any competency. This creates three compounding issues:
+•
+
+False confidence — users believe they understand topics they have merely watched
+
+•
+
+Shallow learning — no pressure to internalize or apply the material
+
+•
+
+Untrusted credentials — certificates that employers cannot rely on as proof of skill
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+5.
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+4.4 Summary of Problem Areas
+
+Problem Area
+
+Current Impact
+
+Severity
+
+Motivation decay
+
+87% of learners abandon courses
+within 4 weeks
+
+High
+
+No structured learning path
+
+Weeks of time lost to wrong content
+choices
+
+High
+
+Self-reported completion
+
+Credentials not trusted by employers
+
+High
+
+Context fragmentation
+
+Learners juggle 4–6 tools
+simultaneously
+
+Medium
+
+No personalized paths
+
+One-size-fits-all roadmaps miss
+individual goals
+
+Medium
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+5. Need for the New System
+
+The limitations of existing platforms make a compelling case for DevQuest. The new
+system is needed to:
+
+5.1 Restore Motivation Through Gamification
+By transplanting the reward loops proven in modern video games — XP accumulation,
+level progression, streaks, badges, and cinematic level-up animations — DevQuest
+creates intrinsic motivation that sustains long-term learning effort. The target is to achieve
+quest completion rates above 45%, compared to the 13% industry average.
+
+5.2 Enforce Prerequisite-Based Learning
+The platform encodes expert-curated learning sequences into a dependency-locked
+quest graph. Users cannot skip foundational topics, ensuring they build genuine
+competency before advancing. This eliminates the 'patchy knowledge' problem that
+plagues self-taught developers.
+
+5.3 Replace Self-Report with Verified Completion
+DevQuest requires users to either submit a working GitHub repository or pass a Boss
+Quiz (scoring ≥70%) to mark a quest as complete. This produces trustworthy, verifiable
+proof of competency that carries real weight with employers.
+
+5.4 Provide Personalized Learning Paths
+The Dynamic Roadmap Generation feature allows users to describe a goal in natural
+language and receive a custom learning path assembled from the existing quest library.
+This makes the platform adaptive to individual goals — a capability no major competitor
+currently offers.
+
+5.5 Centralize the Learning Experience
+By curating official documentation links, YouTube timestamps, GitHub references, and
+coding exercises into each quest's 'Loot' section, DevQuest eliminates the multi-tool
+fragmentation that contributes to dropout. Everything a learner needs is in one place.
+
+6. Proposed System
+
+DevQuest is a full-stack web application built on a decoupled, service-oriented
+architecture. The frontend is a React Single Page Application (SPA) communicating with
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+a stateless RESTful API backend. All persistent data lives in PostgreSQL, with Redis
+handling session tokens, streak state, and roadmap data caching.
+
+6.1 Technology Stack
+
+Layer
+
+Technology
+
+Version
+
+Rationale
+
+Frontend
+
+React + Vite +
+TypeScript
+
+React 18, TS
+5.x
+
+Fast builds, type safety,
+component reusability
+
+Styling
+
+Tailwind CSS
+
+v3.x
+
+Utility-first CSS, consistent design
+tokens
+
+Animation
+
+Framer Motion
+
+v11.x
+
+Quest tree and level-up cinematic
+effects
+
+State Mgmt
+
+React Query
+
+v5.x
+
+Server state caching, background
+re-fetches
+
+Backend
+
+Node.js + Express.js
+
+Node 20 LTS
+
+Stateless REST API, aligns with
+JS ecosystem
+
+Validation
+
+Zod
+
+v3.x
+
+Runtime schema validation on all
+API inputs
+
+Database
+
+PostgreSQL
+
+v16
+
+Relational integrity for
+prerequisite DAG
+
+Cache
+
+Redis
+
+v7.x
+
+Streak state, session caching, hot
+data
+
+ORM
+
+Prisma
+
+v5.x
+
+Type-safe DB client, migration
+management
+
+Auth
+
+JWT + HttpOnly
+Cookies
+
+—
+
+Stateless auth, XSS-resistant
+token storage
+
+DevOps
+
+Docker + GitHub
+Actions
+
+Docker 26
+
+One-command setup, CI/CD on
+every PR
+
+6.2 Core Features
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+6.2.1 Quest Tree System
+
+The Quest Tree is the structural and navigational core of DevQuest. It represents an
+entire career roadmap as a directed acyclic graph (DAG) of learning nodes. Key
+behaviors:
+•
+
+Prerequisite locking: quests unlock only when all dependencies are verified-complete
+(enforced server-side)
+
+•
+
+Visual indicators: padlock icons for locked quests, pulsing cyan for active quests, green
+checkmarks for completed
+
+•
+
+Interactive canvas: users can zoom, pan, and navigate the quest graph on desktop and
+mobile
+
+•
+
+Admin override: platform admins can manually unlock quests for users with prior
+experience
+
+6.2.2 Verification System
+
+Quest completion is not self-reported. Every quest requires one of two methods:
+•
+
+GitHub Repository Submission: User submits a public GitHub repo link. The system
+validates URL format and public accessibility.
+
+•
+
+Boss Quiz: A 3-question quiz requiring ≥70% to pass. Wrong answers display explanatory
+feedback. Retry allowed after 30-minute cooldown.
+
+6.2.3 Gamification Engine
+
+The gamification system comprises four interlocking mechanics:
+•
+
+XP & Leveling: Every verified quest awards XP. Users progress from 'Apprentice Coder'
+(Level 1) to 'Legendary Dev' (Level 50, 100,000 XP).
+
+•
+
+Streak System: Consecutive daily activity is tracked per user in UTC-normalized time.
+Streak Freeze tokens (earned every 7-day streak) auto-activate on a missed day.
+
+•
+
+Skill Badges: Permanent, verifiable achievements for category completion, streak
+milestones, speed completions, and first-try quiz passes.
+
+•
+
+Dynamic Roadmap Generation: Users describe a learning goal in natural language and
+receive a personalized learning path from the quest library.
+
+6.2.4 Design Language
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+DevQuest uses a Cyberpunk dark aesthetic with the following specifications:
+Element
+
+Specification
+
+Background (Primary)
+
+#0F172A — Deep Slate
+
+Background (Surface)
+
+#1E293B — Card/Panel
+
+Accent (Primary)
+
+#06B6D4 — Neon Cyan (interactive elements)
+
+Accent (Secondary)
+
+#F59E0B — Amber (warnings, streak fire)
+
+Success State
+
+#10B981 — Emerald Green (completions, verified)
+
+Error/Danger
+
+#EF4444 — Red (locked, errors, failed quizzes)
+
+Typography
+
+Inter (UI) + JetBrains Mono (code blocks)
+
+Accessibility
+
+WCAG 2.1 Level AA minimum compliance
+
+6.3 API Design
+Metho
+d
+
+Endpoint
+
+Description
+
+Auth
+
+POST
+
+/auth/register
+
+Create a new user account
+
+No
+
+POST
+
+/auth/login
+
+Authenticate, returns JWT in
+HttpOnly cookie
+
+No
+
+POST
+
+/auth/logout
+
+Invalidate session token
+
+Yes
+
+GET
+
+/users/:username
+
+Get public profile data
+
+No
+
+PATCH
+
+/users/me
+
+Update profile (avatar,
+preferences)
+
+Yes
+
+GET
+
+/roadmaps
+
+List all available roadmaps
+
+No
+
+GET
+
+/roadmaps/:id
+
+Get full quest tree for a
+roadmap
+
+Yes
+
+GET
+
+/quests/:id
+
+Get quest detail (tasks, loot,
+quiz)
+
+Yes
+
+POST
+
+/quests/:id/submit-repo
+
+Submit GitHub URL for
+verification
+
+Yes
+
+POST
+
+/quests/:id/quiz/attempt
+
+Submit Boss Quiz answers
+
+Yes
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+GET
+
+/users/me/streak
+
+Get current streak and freeze
+tokens
+
+Yes
+
+GET
+
+/users/me/dashboard
+
+Aggregated dashboard data
+
+Yes
+
+POST
+
+/roadmaps/generate
+
+Dynamic roadmap generation
+from prompt
+
+Yes
+
+All API endpoints follow a consistent RESTful design under the base URL /api/v1/,
+returning JSON with the envelope: { success, data, error, meta }. Rate limiting is enforced
+at 100 req/min per IP for public routes and 300 req/min per authenticated user.
+
+7. System Flow Diagram
+
+8. UML Diagrams
+
+This section presents the key UML diagrams for DevQuest. Visual diagram files should be
+attached as annexures or embedded here using diagramming tools.
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+8.1 Use Case Diagram
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+8.2
+Class Diagram
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+8.3
+
+Sequence Diagram — Boss Quiz Attempt
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+8.4
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+8.5
+Activity Diagram — Dynamic Roadmap Generation
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+9. Data Dictionary
+
+The following tables define all database entities, their columns, data types, and
+constraints for the DevQuest system.
+
+9.1 Users Table
+
+Column
+
+Type
+
+Constraints
+
+Description
+
+id
+
+UUID
+
+PRIMARY KEY
+
+Auto-generated unique
+identifier
+
+username
+
+VARCHAR(30)
+
+UNIQUE, NOT
+NULL
+
+Alphanumeric, 3–30 characters
+
+email
+
+VARCHAR(255)
+
+UNIQUE, NOT
+NULL
+
+Validated email format
+
+password_hash
+
+VARCHAR(255)
+
+NOT NULL
+
+bcrypt hash, cost factor 12
+
+avatar_url
+
+TEXT
+
+NULLABLE
+
+CDN URL for profile avatar
+image
+
+xp
+
+INTEGER
+
+DEFAULT 0
+
+Cumulative XP across all
+quests
+
+level
+
+INTEGER
+
+DEFAULT 1
+
+Computed from XP thresholds
+
+streak_current
+
+INTEGER
+
+DEFAULT 0
+
+Consecutive days with verified
+activity
+
+streak_longest
+
+INTEGER
+
+DEFAULT 0
+
+All-time longest streak (never
+decremented)
+
+streak_freeze_tok
+ens
+
+INTEGER
+
+DEFAULT 0
+
+Tokens earned through 7-day
+streaks
+
+last_active_date
+
+DATE
+
+NULLABLE
+
+Date of most recent activity
+
+timezone
+
+VARCHAR(50)
+
+NOT NULL
+
+IANA timezone string, set at
+registration
+
+created_at
+
+TIMESTAMPTZ
+
+DEFAULT NOW()
+
+Account creation timestamp
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+9.2 Quests Table
+Column
+
+Type
+
+Constraints
+
+Description
+
+id
+
+UUID
+
+PRIMARY KEY
+
+Auto-generated quest identifier
+
+title
+
+VARCHAR(120)
+
+NOT NULL
+
+Display title (e.g., 'Docker
+Volumes Deep Dive')
+
+slug
+
+VARCHAR(120)
+
+UNIQUE, NOT
+NULL
+
+URL-safe identifier (e.g.,
+docker-volumes)
+
+description
+
+TEXT
+
+NOT NULL
+
+Full quest overview and
+learning objectives
+
+category_id
+
+UUID
+
+FK →
+categories.id
+
+Parent category/roadmap
+association
+
+prerequisites
+
+UUID[]
+
+ARRAY
+
+Array of Quest IDs that must be
+complete first
+
+tasks
+
+JSONB
+
+NOT NULL
+
+Ordered array of sub-task
+objects
+
+loot
+
+JSONB
+
+NOT NULL
+
+Curated resources: docs,
+videos, GitHub repos
+
+quiz_questions
+
+JSONB
+
+NULLABLE
+
+3-question Boss Quiz with
+answers + explanations
+
+xp_reward
+
+INTEGER
+
+NOT NULL,
+DEFAULT 100
+
+XP awarded on verified
+completion
+
+difficulty
+
+ENUM
+
+beginner/intermedi
+ate/advanced
+
+Displayed as colored tag on
+quest card
+
+tags
+
+VARCHAR[]
+
+ARRAY
+
+Keyword tags for dynamic
+roadmap matching
+
+estimated_hours
+
+SMALLINT
+
+NULLABLE
+
+Community-estimated
+completion time in hours
+
+created_at
+
+TIMESTAMPTZ
+
+DEFAULT NOW()
+
+Quest publication timestamp
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+9.3 User_Quest_Progress Table
+
+Column
+
+Type
+
+Constraints
+
+Description
+
+id
+
+UUID
+
+PRIMARY KEY
+
+user_id
+
+UUID
+
+FK → users.id
+
+Owner of this progress
+record
+
+quest_id
+
+UUID
+
+FK → quests.id
+
+The quest being tracked
+
+status
+
+ENUM
+
+locked/unlocked/in_p
+rogress/verified
+
+Current state machine status
+
+verification_metho
+d
+
+ENUM
+
+quiz / github / NULL
+
+How the quest was verified
+
+Constraints
+
+Description
+
+Column
+
+Type
+
+github_url
+
+TEXT
+
+NULLABLE
+
+Submitted GitHub repository
+URL
+
+quiz_score
+
+SMALLINT
+
+NULLABLE
+
+Score from Boss Quiz (0–
+100)
+
+quiz_attempts
+
+SMALLINT
+
+DEFAULT 0
+
+Number of quiz attempts
+made
+
+completed_at
+
+TIMESTAMPTZ
+
+NULLABLE
+
+Timestamp of verified
+completion
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+10. User Interface Screens
+DevQuest employs a Cyberpunk dark aesthetic using a Deep Slate base (#0F172A)
+with Neon Cyan (#06B6D4) highlights and Emerald Green (#10B981) success states.
+All UI screens are described below; wireframe/mockup files should be attached as
+annexures.
+
+10.1 Login / Registration Screen
+•
+
+Centered card on a dark background with the DevQuest logo at top
+
+•
+
+Email and password fields with real-time Zod validation feedback
+
+•
+
+Timezone selector (populated from IANA timezone list) on registration
+
+•
+
+'Sign Up / Log In' toggle, with a subtle glowing border on the active CTA button • Error
+messages rendered in #EF4444 red below respective fields
+
+10.2 Main Dashboard
+The primary view after login. Contains:
+•
+
+Header navigation bar with the DevQuest logo, streak fire icon (count), XP progress bar,
+and user avatar
+
+•
+
+Active Roadmap progress widget with 'Continue Quest' CTA button
+
+•
+
+Streak display showing day count, fire icon, and available Streak Freeze tokens
+
+•
+
+XP progress ring to the next level with current level title badge
+
+•
+
+Recent activity feed: quests completed, badges earned (last 7 days)
+
+•
+
+Activity Heatmap: GitHub-style contribution graph showing learning activity over 52
+weeks
+
+10.3 Quest Tree (Roadmap View)
+•
+
+Interactive canvas rendered with Framer Motion: nodes connected by animated glowing
+cyan trails
+
+•
+
+Node states: locked (padlock icon, dimmed), unlocked (pulsing cyan), in-progress (active
+glow), verified (pulsing green checkmark)
+
+•
+
+Click on any unlocked node opens the Quest Detail panel
+
+•
+
+Zoom and pan controls; mini-map overlay for large roadmaps
+
+•
+
+Prerequisite tooltip on locked nodes: '2 of 3 prerequisites complete'
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+10.4 Quest Detail Screen
+•
+
+Quest title, difficulty badge (color-coded), estimated hours, and XP reward displayed at
+top
+
+•
+
+Learning Objectives section with a numbered task checklist
+
+•
+
+'Loot' section: tabbed interface for Documentation, Videos, GitHub Repos, and Practice
+Exercises
+
+•
+
+Verification panel: 'Submit GitHub Repo' input OR 'Attempt Boss Quiz' button
+
+•
+
+Completed state: green verified banner with earned XP and timestamp
+
+10.5 Boss Quiz Screen
+•
+
+Full-screen modal overlay on the Quest Tree background
+
+•
+
+One question displayed at a time with 4 radio-button answer options
+
+•
+
+Progress indicator: 'Question 2 of 3'
+
+•
+
+On submission: immediate feedback per question — correct (green) / incorrect (red) with
+explanation text
+
+•
+
+Final result: score percentage, pass/fail state, XP awarded or retry timer
+
+10.6 Public Profile Page
+Accessible via shareable URL (devquest.io/u/username). Displays:
+•
+
+Username, avatar, join date, and current level title
+
+•
+
+XP total and level progress ring
+
+•
+
+Active streak count and all-time longest streak record
+
+•
+
+Earned badge showcase (up to 6 pinned, full list expandable)
+
+•
+
+Completed quests list with timestamps and verification method
+
+•
+
+Roadmap completion percentages per category
+
+11. Reports
+DevQuest generates the following system reports for users, administrators, and the
+product team. These reports are served via the API and rendered in-app or exported as
+needed.
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+11.1 User Progress Report
+Available to each authenticated user from their dashboard. Contains:
+•
+
+Total XP earned and current level with progress to next level
+
+•
+
+Current streak, longest streak, and Streak Freeze tokens used
+
+•
+
+Quests completed (count and percentage of total per roadmap)
+
+•
+
+Verification breakdown: GitHub submissions vs. Boss Quiz passes
+
+•
+
+Time distribution: learning activity heatmap over 52 weeks
+
+•
+
+Badges earned: type, date, and category
+
+11.2 Platform Analytics Report (Admin)
+Available to platform administrators via the admin panel:
+KPI
+
+Definition
+
+Target
+
+Cadence
+
+Quest Completion Rate
+
+Completed quests ÷
+started quests
+
+> 45%
+
+Weekly
+
+DAU / MAU Ratio
+
+Daily actives ÷ monthly
+actives
+
+> 25%
+
+Weekly
+
+7-Day Streak Retention
+
+% of users with active
+streak at day 7
+
+> 40%
+
+Weekly
+
+Average Session
+Duration
+
+Mean time per active
+session
+
+> 20 min
+
+Weekly
+
+Boss Quiz Pass Rate
+
+Passed quizzes ÷ quiz
+attempts
+
+> 65%
+
+Bi-weekly
+
+GitHub Submission Rate
+
+Repo submissions ÷
+quest completions
+
+> 30%
+
+Bi-weekly
+
+Net Promoter Score
+(NPS)
+
+In-app survey at 30-day
+mark
+
+> 50
+
+Monthly
+
+30-Day Churn Rate
+
+Users not returning after
+30 days
+
+< 35%
+
+Monthly
+
+Registered Users (60d)
+
+Cumulative signups in
+first 60 days
+
+> 1,000
+
+One-time
+
+11.3 Quest Performance Report (Admin)
+Per-quest analytics available to the content team:
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+•
+
+Average time to completion per quest
+
+•
+
+Boss Quiz pass rate and average score per quest
+
+•
+
+Drop-off rate: users who unlocked but never completed
+
+•
+
+Resource engagement: which Loot links are most clicked
+
+•
+
+Content freshness flag: quests not reviewed in 6+ months
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+12. Test Plan and Test Cases
+DevQuest follows a comprehensive testing strategy spanning unit tests, integration
+tests, end-to-end flows, and performance audits. The target is ≥70% backend test
+coverage, all Postman tests passing in CI, and Lighthouse scores of Performance ≥85
+and Accessibility ≥90.
+
+12.1 Testing Strategy
+
+Test Type
+
+Tool
+
+Coverage Target
+
+Run Frequency
+
+Unit Tests (Backend)
+
+Jest
+
+≥ 70% on business
+logic
+
+Every PR
+
+Integration Tests
+
+Supertest + Jest
+
+Auth flows, quest flow,
+streak logic
+
+Every PR
+
+API Tests
+
+Postman
+Collections
+
+All API endpoints with
+assertions
+
+CI environment
+
+Frontend Component
+Tests
+
+React Testing
+Library
+
+Key UI components
+
+Every PR
+
+End-to-End Tests
+
+Playwright (future)
+
+Critical user journeys
+
+Pre-release
+
+Performance Audit
+
+Lighthouse CI
+
+Performance ≥85, A11y
+≥90
+
+Pre-release
+
+Dependency Audit
+
+npm audit
+
+High severity: 0
+
+Every CI run
+
+12.2 Key Test Cases
+
+Test ID
+
+Module
+
+Test Description
+
+TC-01
+
+Auth
+
+Register with valid email,
+username, password
+
+201 Created, JWT cookie set
+
+TC-02
+
+Auth
+
+Login with incorrect password
+
+401 Unauthorized, no cookie
+
+TC-03
+
+Auth
+
+Access protected route without
+JWT
+
+401 Unauthorized
+
+DevQuest | Gamified Developer LMSPage
+
+Expected Result
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+TC-04
+
+Quest
+
+Attempt to access locked quest
+
+403 Forbidden with prerequisite
+list
+
+TC-05
+
+Quiz
+
+Submit Boss Quiz with ≥70%
+correct
+
+Quest status → 'verified', XP
+awarded
+
+TC-06
+
+Quiz
+
+Submit Boss Quiz with <70%
+correct
+
+Quest remains 'in_progress',
+retry timer set
+
+Test ID
+
+Module
+
+TC-07
+
+Quiz
+
+Retry quiz before 30-minute
+cooldown
+
+429 Too Many Requests
+
+TC-08
+
+GitHub
+
+Submit valid public GitHub URL
+
+Verification pending, XP awarded
+on success
+
+TC-09
+
+GitHub
+
+Submit private or non-existent
+repo URL
+
+400 Bad Request with error
+message
+
+TC-10
+
+Streak
+
+Log activity on consecutive days
+across midnight
+
+streak_current increments
+correctly
+
+TC-11
+
+Streak
+
+Miss a day with a Streak Freeze
+token available
+
+Token consumed, streak
+preserved
+
+TC-12
+
+Streak
+
+Miss a day with no Streak
+Freeze tokens
+
+streak_current resets to 0
+
+TC-13
+
+XP
+
+Complete a quest that triggers
+level-up threshold
+
+Level increments, animation
+triggered
+
+TC-14
+
+Profile
+
+Access public profile of another
+user
+
+200 OK with public data only
+
+TC-15
+
+Rate Limit
+
+Exceed 10 login attempts in 15
+minutes
+
+429, 30-minute lockout activated
+
+Test Description
+
+DevQuest | Gamified Developer LMSPage
+
+Expected Result
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+13. Future Enhancement
+The following features are planned for post-launch releases. Each enhances the
+platform's engagement depth, content quality, or business model without being required
+for the v1.0 MVP.
+
+Feature
+
+Description
+
+Target Version
+
+LLM-Powered
+Dynamic Paths
+
+Replace keyword-matching with semantic LLM
+intent analysis for smarter custom roadmap
+generation
+
+v1.1
+
+Public Leaderboards
+
+Weekly XP leaderboards with opt-in visibility
+controls; requires critical mass of users to be
+meaningful
+
+v1.1
+
+Community Quest
+Reviews
+
+Users can rate and comment on individual
+quests; report stale content to the content
+team
+
+v1.1
+
+AI Code Review
+
+Automated analysis of GitHub submissions
+using static analysis and LLM feedback to
+detect empty or trivial repos
+
+v1.1
+
+Certificate of
+Completion
+
+Shareable, verifiable PDF certificate issued on
+full roadmap completion
+
+v1.1
+
+Team / Org Accounts
+
+Org admin accounts for managers to assign
+roadmaps and track team member progress
+
+v1.5
+
+Freemium Subscription
+Tier
+
+Premium roadmaps, advanced certificates,
+and ad-free experience on a paid tier
+
+v1.5
+
+Mobile PWA
+
+Offline quest browsing, push notifications for
+streak reminders, installable on iOS and
+Android
+
+v2.0
+
+Native iOS / Android
+Apps
+
+Full native applications for iOS and Android
+with platform-specific UX patterns
+
+v2.0
+
+Multi-language (i18n)
+Support
+
+Localization for major languages (Spanish,
+Hindi, Portuguese) to expand global reach
+
+v2.0
+
+Live Mentorship
+
+1:1 or group video sessions with verified expert
+mentors for advanced learners
+
+v3.0
+
+Employer Hiring
+Features
+
+Developer profiles visible to hiring companies;
+job board integration with badge verification
+
+v3.0
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+14. References / Bibliography
+
+The following resources informed the design, architecture, and feature decisions
+documented in this report:
+
+14.1 Technical Documentation
+•
+
+React Documentation — https://react.dev
+
+•
+
+Node.js Official Documentation — https://nodejs.org/docs
+
+•
+
+PostgreSQL 16 Documentation — https://www.postgresql.org/docs/16/
+
+•
+
+Redis Documentation — https://redis.io/docs
+
+•
+
+Prisma ORM Documentation — https://www.prisma.io/docs
+
+•
+
+Framer Motion API Reference — https://www.framer.com/motion
+
+•
+
+Zod Schema Validation — https://zod.dev
+
+•
+
+Docker Documentation — https://docs.docker.com
+
+•
+
+GitHub Actions Documentation — https://docs.github.com/actions
+
+•
+
+Vercel Deployment Documentation — https://vercel.com/docs
+
+14.2 Design & Accessibility Standards
+•
+
+Web Content Accessibility Guidelines (WCAG) 2.1 —
+https://www.w3.org/WAI/WCAG21/
+
+•
+
+Google Lighthouse — https://developer.chrome.com/docs/lighthouse •
+Tailwind CSS Documentation — https://tailwindcss.com/docs
+
+14.3 Industry Research & Context
+•
+
+Global E-Learning Market Report, 2024 — Grand View Research
+
+•
+
+Developer Skills Report — Stack Overflow Annual Survey, 2024
+
+•
+
+Karpicke, J.D. & Roediger, H.L. (2008). The Critical Importance of Retrieval for Learning.
+Science, 319(5865), 966–968.
+
+•
+
+Deterding, S. et al. (2011). From Game Design Elements to Gamefulness: Defining
+'Gamification'. Proceedings of the 15th International Academic MindTrek Conference.
+
+•
+
+roadmap.sh — Community-maintained developer roadmaps — https://roadmap.sh
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+14.4 Competitive Products Analyzed
+•
+
+freeCodeCamp — https://www.freecodecamp.org
+
+•
+
+Udemy — https://www.udemy.com
+
+DevQuest | Gamified Developer LMSPage
+
+DevQuest — Software Development Project DocumentationConfidential | April 2026
+
+•
+
+Coursera — https://www.coursera.org
+
+•
+
+Duolingo — https://www.duolingo.com
+
+•
+
+LeetCode — https://www.leetcode.com
+
+— End of Document —
+DevQuest SDP-II Documentation · v2.0 · April 2026 · Confidential
+
+DevQuest | Gamified Developer LMSPage
+
+

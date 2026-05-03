@@ -1,0 +1,48 @@
+﻿Project Name : DevQuest
+
+Project detail
+
+1. Project Overview: The "Elevator Pitch"
+
+DevQuest is a gamified Learning Management System (LMS) designed for developers. It converts career roadmaps (like Full-Stack, Cyber Security, or Data Science) into interactive RPG "Quests." Users don't just "read" topics; they "conquer" them to earn XP, maintain streaks, and unlock higher-level nodes.
+
+2.  Technical Stack (The "God Level" Setup)
+
+*  Frontend: React (Vite) + Typescript + Tailwind CSS + Framer Motion (for smooth animations) + also add more.
+*  Backend: Node.js + Express + also add more.
+*  Database: postgresql + also add more.
+*  DevOps: Docker (to containerize the app) and GitHub Actions (for CI/CD) + also add more.
+*  Authentication: JWT (JSON Web Tokens) with HttpOnly cookies for security + also add more.
+3. Deep Feature Detail (Small to Big)
+
+A. The "Quest Tree" (The Logic Center)
+
+*  Prerequisite Locking: You cannot click on "Express.js" until "Node.js Basics" is marked 100% complete.
+*  Verification System: Instead of just a checkbox, users must submit a link (like a GitHub repo) or answer a 3-question "Boss Quiz" to complete a quest.
+*  Resources: Every quest has "Loot"-curated links to official docs, specific YouTube timestamps, and top GitHub projects.
+
+B. The Gamification Engine
+*  XP & Leveling: Every task completed gives XP. Reaching a certain XP triggers a "Level Up" animation.
+*  The Streak System: A visual fire icon that shows how many days in a row the user has completed at least one task.
+*  Skill Badges: Finishing a whole category (e.g., all Docker quests) awards a permanent badge (e.g., "Container Captain") on the profile.
+
+C. The "Cyberpunk" Dashboard (UI/UX)
+*  Visual Roadmap: A vertical or tree-like path where lines between nodes light up as you progress.
+*  Activity Heatmap: Similar to GitHub's contribution graph, showing the user's learning history over the year.
+*  Dark Mode by Default: A sleek, high-contrast dark theme using #0f172a (Deep Slate) and neon cyan accents.
+
+
+4. Database Schema Design (The Data Flow)
+User Collection
+FieldTypeDescriptionusernameStringUnique display name.xpNumberTotal experience points.levelNumberCalculated based on XP.completedQuestsArrayList of IDs of finished quests.streakNumberConsecutive days active.
+Quest Collection
+FieldTypeDescriptiontitleStringe.g., "Docker Volumes".prerequisitesArrayList of Quest IDs required to unlock this.tasksArraySmall steps (e.g., "Create a volume via CLI").rewardNumberXP given upon completion.5. Unique "X-Factor" (What makes it special)
+To make this truly unique, we add "Dynamic Roadmap Generation."
+Concept: A user can input "I want to learn AI for Web Apps," and the system suggests a custom path by pulling existing quests from the database into a new order.
+
+6. Real-World Production Roadmap
+*  Phase 1 (Development): Build the API in Node.js, set up MongoDB Atlas, and create the basic React UI.
+*  Phase 2 (Dockerization): Create your docker-compose.yml so anyone can run your app with one command.
+*  Phase 3 (Testing): Use Postman to test every API route (Auth, Quest completion, XP updates).
+*  Phase 4 (Deployment): Host the frontend on Vercel and the backend/database on Render or Railway.
+
